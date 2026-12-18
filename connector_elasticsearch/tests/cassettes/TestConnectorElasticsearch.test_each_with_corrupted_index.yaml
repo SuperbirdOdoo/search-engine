@@ -1,0 +1,199 @@
+interactions:
+- request:
+    body: null
+    headers:
+      content-type:
+      - application/json
+      user-agent:
+      - elasticsearch-py/7.13.4 (Python 3.12.3)
+      x-elastic-client-meta:
+      - es=7.13.4,py=3.12.3,t=7.13.4,rq=2.31.0
+    method: GET
+    uri: http://elastic:9200/_alias/demo_elasticsearch_backend_contact_en_us
+  response:
+    body:
+      string: '{"demo_elasticsearch_backend_contact_en_us-1":{"aliases":{"demo_elasticsearch_backend_contact_en_us":{}}}}'
+    headers:
+      content-length:
+      - '106'
+      content-type:
+      - application/json; charset=UTF-8
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Content-Length:
+      - '0'
+      content-type:
+      - application/json
+      user-agent:
+      - elasticsearch-py/7.13.4 (Python 3.12.3)
+      x-elastic-client-meta:
+      - es=7.13.4,py=3.12.3,t=7.13.4,rq=2.31.0
+    method: DELETE
+    uri: http://elastic:9200/demo_elasticsearch_backend_contact_en_us-1
+  response:
+    body:
+      string: '{"acknowledged":true}'
+    headers:
+      content-length:
+      - '21'
+      content-type:
+      - application/json; charset=UTF-8
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      content-type:
+      - application/json
+      user-agent:
+      - elasticsearch-py/7.13.4 (Python 3.12.3)
+      x-elastic-client-meta:
+      - es=7.13.4,py=3.12.3,t=7.13.4,rq=2.31.0
+    method: HEAD
+    uri: http://elastic:9200/demo_elasticsearch_backend_contact_en_us
+  response:
+    body:
+      string: ''
+    headers:
+      content-length:
+      - '569'
+      content-type:
+      - application/json; charset=UTF-8
+    status:
+      code: 404
+      message: Not Found
+- request:
+    body: '{"mappings":{}}'
+    headers:
+      Content-Length:
+      - '15'
+      content-type:
+      - application/json
+      user-agent:
+      - elasticsearch-py/7.13.4 (Python 3.12.3)
+      x-elastic-client-meta:
+      - es=7.13.4,py=3.12.3,t=7.13.4,rq=2.31.0
+    method: PUT
+    uri: http://elastic:9200/demo_elasticsearch_backend_contact_en_us-1
+  response:
+    body:
+      string: '{"acknowledged":true,"shards_acknowledged":true,"index":"demo_elasticsearch_backend_contact_en_us-1"}'
+    headers:
+      content-length:
+      - '101'
+      content-type:
+      - application/json; charset=UTF-8
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Content-Length:
+      - '0'
+      content-type:
+      - application/json
+      user-agent:
+      - elasticsearch-py/7.13.4 (Python 3.12.3)
+      x-elastic-client-meta:
+      - es=7.13.4,py=3.12.3,t=7.13.4,rq=2.31.0
+    method: PUT
+    uri: http://elastic:9200/demo_elasticsearch_backend_contact_en_us-1/_alias/demo_elasticsearch_backend_contact_en_us
+  response:
+    body:
+      string: '{"acknowledged":true}'
+    headers:
+      content-length:
+      - '21'
+      content-type:
+      - application/json; charset=UTF-8
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"index":{"_id":"wtf","_index":"demo_elasticsearch_backend_contact_en_us"}}
+
+      {"name":"I am wrong"}
+
+      {"index":{"_id":42,"_index":"demo_elasticsearch_backend_contact_en_us"}}
+
+      {"id":3,"name":"Who I am ?"}
+
+      '
+    headers:
+      Content-Length:
+      - '200'
+      content-type:
+      - application/json
+      user-agent:
+      - elasticsearch-py/7.13.4 (Python 3.12.3)
+      x-elastic-client-meta:
+      - es=7.13.4,py=3.12.3,t=7.13.4,rq=2.31.0,h=bp
+    method: POST
+    uri: http://elastic:9200/_bulk
+  response:
+    body:
+      string: '{"took":42,"errors":false,"items":[{"index":{"_index":"demo_elasticsearch_backend_contact_en_us-1","_type":"_doc","_id":"wtf","_version":1,"result":"created","_shards":{"total":2,"successful":1,"failed":0},"_seq_no":0,"_primary_term":1,"status":201}},{"index":{"_index":"demo_elasticsearch_backend_contact_en_us-1","_type":"_doc","_id":"42","_version":1,"result":"created","_shards":{"total":2,"successful":1,"failed":0},"_seq_no":1,"_primary_term":1,"status":201}}]}'
+    headers:
+      content-length:
+      - '467'
+      content-type:
+      - application/json; charset=UTF-8
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"size":1000}'
+    headers:
+      Content-Length:
+      - '13'
+      content-type:
+      - application/json
+      user-agent:
+      - elasticsearch-py/7.13.4 (Python 3.12.3)
+      x-elastic-client-meta:
+      - es=7.13.4,py=3.12.3,t=7.13.4,rq=2.31.0
+    method: POST
+    uri: http://elastic:9200/demo_elasticsearch_backend_contact_en_us/_search?scroll=5m&filter_path=hits.hits._source%2C_scroll_id%2Chits.hits._id
+  response:
+    body:
+      string: '{"_scroll_id":"DXF1ZXJ5QW5kRmV0Y2gBAAAAAAAAAAIWOVZjOE8zR0pRemVSakdWU2xvZmJsQQ==","hits":{"hits":[{"_id":"wtf","_source":{"name":"I
+        am wrong"}},{"_id":"42","_source":{"id":3,"name":"Who I am ?"}}]}}'
+    headers:
+      content-length:
+      - '197'
+      content-type:
+      - application/json; charset=UTF-8
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"scroll_id":"DXF1ZXJ5QW5kRmV0Y2gBAAAAAAAAAAIWOVZjOE8zR0pRemVSakdWU2xvZmJsQQ==","scroll":"5m"}'
+    headers:
+      Content-Length:
+      - '94'
+      content-type:
+      - application/json
+      user-agent:
+      - elasticsearch-py/7.13.4 (Python 3.12.3)
+      x-elastic-client-meta:
+      - es=7.13.4,py=3.12.3,t=7.13.4,rq=2.31.0
+    method: POST
+    uri: http://elastic:9200/_search/scroll
+  response:
+    body:
+      string: '{"_scroll_id":"DXF1ZXJ5QW5kRmV0Y2gBAAAAAAAAAAIWOVZjOE8zR0pRemVSakdWU2xvZmJsQQ==","took":1,"timed_out":false,"_shards":{"total":1,"successful":1,"skipped":0,"failed":0},"hits":{"total":{"value":2,"relation":"eq"},"max_score":1.0,"hits":[]}}'
+    headers:
+      content-length:
+      - '239'
+      content-type:
+      - application/json; charset=UTF-8
+    status:
+      code: 200
+      message: OK
+version: 1
